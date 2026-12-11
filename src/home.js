@@ -2,6 +2,7 @@ export function displayHome() {
   const page = document.querySelector("#content");
   const about = document.createElement("div");
   const hours = document.createElement("div");
+  page.replaceChildren();
 
   about.classList.add("about");
   about.textContent =
