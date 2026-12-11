@@ -11,7 +11,7 @@ export function displayMenu() {
   function createMenu(items) {
     const section = document.createElement("div");
     for (let i = 0; i < items; i++) {
-      menuItem.classList.add(`menu-item-${[i]}`);
+      menuItem.classList.add(`menu-item-${i}`);
       section.appendChild(menuItem);
     }
   }
