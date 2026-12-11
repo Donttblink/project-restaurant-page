@@ -69,6 +69,28 @@ body {
   align-items: center;
 }
 
+header {
+  text-align: center;
+}
+
+.nav-bar {
+  display: flex;
+  flex-direction: column;
+  .nav-buttons-row {
+    align-self: center;
+    display: flex;
+    gap: 20px;
+    button {
+      width: 100px;
+      height: 30px;
+    }
+  }
+}
+
 #content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   width: 300px;
+  text-align: center;
 }
