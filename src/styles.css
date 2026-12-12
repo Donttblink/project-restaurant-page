@@ -94,3 +94,13 @@ header {
   width: 300px;
   text-align: center;
 }
+
+.Drinks,
+.Appetizers,
+.Entrees {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  .section-header {
+    grid-column: 1 / -1;
+  }
+}
