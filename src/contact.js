@@ -1,8 +1,11 @@
 export function displayContact() {
   const page = document.querySelector("#content");
   const contactInfo = document.createElement("div");
+  contactInfo.classList.add("contact-info");
   const contactCard = document.createElement("div");
+  contactCard.classList.add("contact-card");
   const contactFormCard = document.createElement("div");
+  contactFormCard.classList.add("contact-form-card");
   const contactForm = document.createElement("form");
   const formButton = document.createElement("button");
   page.replaceChildren();
@@ -15,6 +18,7 @@ export function displayContact() {
     label.textContent = labelText;
     content.textContent = contentText;
     info.appendChild(label);
+    info.classList.add("info-row");
     info.appendChild(content);
     return info;
   }
@@ -35,6 +39,12 @@ export function displayContact() {
 
   formButton.type = "submit";
   formButton.textContent = "Submit";
+
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    alert("Success!");
+    contactForm.reset();
+  });
 
   contactForm.appendChild(createFormRow("Name: "));
   contactForm.appendChild(createFormRow("Email: ", "email"));

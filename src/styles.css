@@ -62,11 +62,25 @@ h6 {
   isolation: isolate;
 }
 
+:root {
+  --bg: #0d0a2e; /* night sky, fallback colour */
+  --surface: rgba(20, 12, 60, 0.7); /* see-through cards */
+  --text: #ece8ff; /* soft white */
+  --accent: #ff3fd8; /* sun magenta */
+  --accent-2: #38e1ff; /* sun cyan */
+  --muted: #9b8fd1; /* hazy lavender */
+}
+
 body {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background-image: url("./images/retro-neon-synthwave-sunset-view-4k-fe.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: var(--bg);
 }
 
 header {
@@ -102,5 +116,42 @@ header {
   grid-template-columns: 1fr 1fr;
   .section-header {
     grid-column: 1 / -1;
+  }
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+  align-self: center;
+  padding-top: 60px;
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    .info-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: start;
+    align-items: flex-start;
+  }
+  button {
+    width: 100px;
+    align-self: center;
   }
 }
