@@ -2,39 +2,57 @@ export function displayContact() {
   const page = document.querySelector("#content");
   const contactInfo = document.createElement("div");
   const contactCard = document.createElement("div");
-  const contactForm = document.createElement("div");
+  const contactFormCard = document.createElement("div");
+  const contactForm = document.createElement("form");
+  const formButton = document.createElement("button");
   page.replaceChildren();
 
-  const phoneNumber = document.createElement("div");
-  const phoneNumberLabel = document.createElement("h3");
-  const phoneNumberContent = document.createElement("p");
+  function createInfoRow(labelText, contentText) {
+    const info = document.createElement("div");
+    const label = document.createElement("h3");
+    const content = document.createElement("p");
 
-  phoneNumberLabel.textContent = "Phone Number:";
-  phoneNumberContent.textContent = "416 555 5555";
-  phoneNumber.appendChild(phoneNumberLabel);
-  phoneNumber.appendChild(phoneNumberContent);
+    label.textContent = labelText;
+    content.textContent = contentText;
+    info.appendChild(label);
+    info.appendChild(content);
+    return info;
+  }
 
-  const email = document.createElement("div");
-  const emailLabel = document.createElement("h3");
-  const emailContent = document.createElement("p");
+  function createFormRow(name, type = "text") {
+    const input = document.createElement(
+      type === "textarea" ? "textarea" : "input",
+    );
+    const label = document.createElement("label");
+    if (type !== "textarea") {
+      input.type = type;
+    }
+    label.textContent = name;
+    label.classList.add("form-row");
+    label.appendChild(input);
+    return label;
+  }
 
-  emailLabel.textContent = "Email:";
-  emailContent.textContent = "Ddigitalsteakhouse@steak.house";
-  email.appendChild(emailLabel);
-  email.appendChild(emailContent);
+  formButton.type = "submit";
+  formButton.textContent = "Submit";
 
-  const address = document.createElement("div");
-  const addressLabel = document.createElement("h3");
-  const addressContent = document.createElement("p");
+  contactForm.appendChild(createFormRow("Name: "));
+  contactForm.appendChild(createFormRow("Email: ", "email"));
+  contactForm.appendChild(createFormRow("Phone Number: ", "tel"));
+  contactForm.appendChild(createFormRow("Address: "));
+  contactForm.appendChild(createFormRow("Message: ", "textarea"));
+  contactForm.appendChild(formButton);
+  contactFormCard.appendChild(contactForm);
 
-  addressLabel.textContent = "Address:";
-  addressContent.textContent = "3 Margaret Dr, North Bay, Ontario, P2B 3N1";
-  address.appendChild(addressLabel);
-  address.appendChild(addressContent);
+  contactCard.appendChild(createInfoRow("Phone Number: ", "416 555 5555"));
+  contactCard.appendChild(
+    createInfoRow("Email: ", "Ddigitalsteakhouse@steak.house"),
+  );
+  contactCard.appendChild(
+    createInfoRow("Address: ", "3 Margaret Dr, North Bay, Ontario, P2B 3N1"),
+  );
 
-  contactCard.appendChild(phoneNumber);
-  contactCard.appendChild(email);
-  contactCard.appendChild(address);
   contactInfo.appendChild(contactCard);
+  contactInfo.appendChild(contactFormCard);
   page.appendChild(contactInfo);
 }
