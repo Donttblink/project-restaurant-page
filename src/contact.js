@@ -16,6 +16,7 @@ export function displayContact() {
     const content = document.createElement("p");
 
     label.textContent = labelText;
+    label.classList.add("info-label");
     content.textContent = contentText;
     info.appendChild(label);
     info.classList.add("info-row");
