@@ -1,0 +1,249 @@
+/*!****************************!*\
+  !*** css ./src/styles.css ***!
+  \****************************/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+*:not(dialog) {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+  font-family: "Orbitron", sans-serif;
+}
+
+#root,
+#__next {
+  isolation: isolate;
+}
+
+:root {
+  --bg: #0d0a2e; /* night sky, fallback colour */
+  --surface: rgba(20, 12, 60, 0.7); /* see-through cards */
+  --text: #ece8ff; /* soft white */
+  --accent: #ff3fd8; /* sun magenta */
+  --accent-2: #38e1ff; /* sun cyan */
+  --muted: #9b8fd1; /* hazy lavender */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "Inter", system-ui, sans-serif;
+  background-image: url(a913a57c0190ae15d351.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.logo {
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  text-shadow: 0 0 12px var(--accent);
+  padding: 20px;
+}
+
+.about,
+.hours,
+.location,
+.menu-item,
+.contact-card,
+.contact-form-card {
+  background-color: var(--surface);
+  backdrop-filter: blur(8px);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.nav-bar {
+  display: flex;
+  flex-direction: column;
+  .nav-buttons-row {
+    align-self: center;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    height: 80px;
+    button {
+      width: 100px;
+      height: 30px;
+    }
+  }
+}
+
+.nav-button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+}
+
+.nav-bar .nav-buttons-row .nav-button.active {
+  height: 100px;
+  width: 100px;
+  border-radius: 50%;
+  border: none;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 4px, var(--bg) 4px 5px),
+    linear-gradient(to bottom, var(--accent-2), var(--accent));
+  color: var(--bg);
+  border-radius: 50%;
+  font-weight: 700;
+  box-shadow: 0 0 20px var(--accent-2);
+}
+
+.nav-button:hover {
+  border-color: var(--accent-2);
+}
+
+#content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+  text-align: center;
+}
+
+.hours {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  column-gap: 24px;
+}
+
+.Drinks,
+.Appetizers,
+.Entrees {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  .section-header {
+    grid-column: 1 / -1;
+    font-size: 1.5rem;
+    color: var(--accent-2);
+  }
+  .item-name {
+    font-size: 1.5rem;
+    text-shadow: 0 0 12px var(--accent);
+  }
+  .item-description {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+}
+
+.menu-item {
+  text-align: left;
+}
+
+.item-price {
+  color: var(--accent);
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+  align-self: center;
+  padding-top: 60px;
+  .info-label {
+    text-shadow: 0 0 12px var(--accent);
+    font-size: 1.5rem;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    .info-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  label {
+    text-shadow: 0 0 12px var(--accent);
+    font-size: 1.1rem;
+  }
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: start;
+    align-items: flex-start;
+  }
+  button {
+    width: 100px;
+    align-self: center;
+  }
+}
+
