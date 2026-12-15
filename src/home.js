@@ -15,7 +15,7 @@ export function displayHome() {
 
   location.classList.add("location");
   location.textContent =
-    "Located at the historical Number 2 Magaret Drive, Nipissing First Nation";
+    "Located at the historical Number 3 Magaret Drive, Nipissing First Nation";
 
   page.appendChild(about);
   page.appendChild(hours);
