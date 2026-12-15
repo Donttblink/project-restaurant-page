@@ -60,7 +60,10 @@ export function displayContact() {
     createInfoRow("Email: ", "Ddigitalsteakhouse@steak.house"),
   );
   contactCard.appendChild(
-    createInfoRow("Address: ", "3 Margaret Dr, North Bay, Ontario, P2B 3N1"),
+    createInfoRow(
+      "Address: ",
+      "Number 3 Margaret Dr, North Bay, Ontario, P2B 3N1",
+    ),
   );
 
   contactInfo.appendChild(contactCard);

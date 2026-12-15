@@ -106,14 +106,6 @@ header {
   border-radius: 12px;
 }
 
-.menu-item {
-  text-align: left;
-}
-
-.item-price {
-  color: var(--accent);
-}
-
 .nav-bar {
   display: flex;
   flex-direction: column;
@@ -143,7 +135,8 @@ header {
 }
 
 .nav-bar .nav-buttons-row .nav-button.active {
-  height: 80px;
+  height: 100px;
+  width: 100px;
   border-radius: 50%;
   border: none;
   background:
@@ -169,6 +162,13 @@ header {
   text-align: center;
 }
 
+.hours {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  column-gap: 24px;
+}
+
 .Drinks,
 .Appetizers,
 .Entrees {
@@ -188,6 +188,14 @@ header {
     font-size: 0.9rem;
     color: var(--muted);
   }
+}
+
+.menu-item {
+  text-align: left;
+}
+
+.item-price {
+  color: var(--accent);
 }
 
 .contact-info {
