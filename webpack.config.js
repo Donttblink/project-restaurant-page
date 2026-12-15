@@ -1,7 +1,7 @@
 import path from "node:path";
 
 export default {
-  mode: "development",
+  mode: "production",
   entry: "./src/index.html",
   output: {
     path: path.resolve(import.meta.dirname, "dist"),
